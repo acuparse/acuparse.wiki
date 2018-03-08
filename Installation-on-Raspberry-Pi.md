@@ -125,8 +125,10 @@ Wait a minute or two for the Pi to reboot.  Now when you ssh to it, you will be 
 
 ### Acuparse Installation
 
-Run the following command:
+Run the following commands:
 
-`wget https://raw.githubusercontent.com/acuparse/installer/master/install.sh && sudo sh install.sh`
+`cd ~`
+`wget https://raw.githubusercontent.com/acuparse/installer/master/install.sh`  
+`sudo sh install.sh`  
 
 You will be prompted through the install for passwords and such.  As long as there are no errors, after the install completes you will need to open a browser to point to your Pi's address (example: http://192.168.1.70).  Then follow the prompts to complete the setup of your Acuparse environment.
