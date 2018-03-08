@@ -51,21 +51,16 @@ Look at the left most column for the names of your adapters. Wired network adapt
 
 Now issue the following commands:
 
-`sudo mv /etc/dnsmasq.conf /etc/dnsmasq.conf.orig`
-
+`sudo mv /etc/dnsmasq.conf /etc/dnsmasq.conf.orig`  
 `sudo nano /etc/dnsmasq.conf`
 
 This will put you into a new file you are creating.  Now copy and paste the following:
 
-`no-resolv`
-
-`server=8.8.8.8       # Use Google DNS`
-
-`interface=eth0       # Use interface eth0`
-
-`no-dhcp-interface=wlan0`
-
-`dhcp-range=eth0,192.168.6.50,192.168.6.100,255.255.255.0,24h # IP range and lease time`
+`no-resolv`  
+`server=8.8.8.8       # Use Google DNS`  
+`interface=eth0       # Use interface eth0`  
+`no-dhcp-interface=wlan0`  
+`dhcp-range=eth0,192.168.6.50,192.168.6.100,255.255.255.0,24h # IP range and lease time`  
 
 If you using wired LAN, then change the 4th line to:
 
@@ -73,8 +68,65 @@ If you using wired LAN, then change the 4th line to:
 
 Hit Ctrl-X to exit and choose Y and hit enter on the file name that comes up.
 
-Now run this command:
+Now do the following:
 
-`sudo echo "denyinterfaces eth0" >> /etc/dhcpcd.conf`
+`sudo nano /etc/dhcpcd.conf`
 
+Go to the bottom of the file and add the following lines.  You will want to make sure that the first two static lines, match your LAN address for your router.  If your router is not 192.168.1.1 you will need to change both of those lines so that the address of your Pi and your Router address are in the same subnet (usually 192.168.0.x or 192.168.1.x for most routers).  Also, if you are using wired network adapter then change the line with wlan0 to eth1.  Don't change the static IP under the eth0 line (this is setting up a new network for the Acurite Hub device).  Then Ctrl-X to save your changes.
 
+`# Home LAN`  
+`interface wlan0                # Change to eth1 if using wired adapter`  
+`static ip_address=192.168.1.70 # Set the Pi IP address`  
+`static routers=192.168.1.1     # Your router's IP`  
+`#`  
+`# SmartHub / Access network`  
+`interface eth0`  
+`static ip_address=192.168.6.1/24`  
+
+Now we need to edit the hosts file:
+
+`sudo nano /etc/hosts`
+
+At the bottom of the hosts file add the line for whichever Acurite device you are using:
+
+`192.168.1.70   hubapi.myacurite.com   # If you are using a SmartHub`  
+`192.168.1.70   atlasapi.myacurite.com # If you are using an Access`  
+
+NOTE that the IP needs to match what you set for the Pi IP address in the dhcpcd.conf file previously.
+
+The final file to edit is:
+
+`sudo nano /etc/network/interfaces`
+
+Go to the bottom of the file and add these lines:
+
+`## remove rules and chains first`  
+  `up /sbin/iptables -F`  
+  `up /sbin/iptables -X`  
+  `up /sbin/iptables -t nat -F`  
+
+  `## mask eth0, activate port forwarding and nat`  
+  `up /sbin/iptables -A FORWARD -o wlan0 -i eth0 -s 192.168.0.0/24 -m conntrack --ctstate NEW -j ACCEPT`  
+  `up /sbin/iptables -A FORWARD -m conntrack --ctstate ESTABLISHED,RELATED -j ACCEPT`  
+  `up /sbin/iptables -t nat -A POSTROUTING -o wlan0 -j MASQUERADE`  
+
+Once again, if you are using wired network, replace the wlan0 with eth1 in the first FORWARD line and in the last line (POSTROUTING). Ctrl-X to save and exit the editor.
+
+At this point the editing is all complete.  To make sure there are no issues, do the following commands:
+
+`sudo systemctl restart networking.service`  
+`sudo systemctl restart dnsmasq`  
+
+If there are no errors, reboot your Pi as follows:
+
+`sudo reboot now`
+
+Wait a minute or two for the Pi to reboot.  Now when you ssh to it, you will be connecting to the static IP you set up for it (in the above edits, it would have been 192.168.1.70 unless you changed this).
+
+### Acuparse Installation
+
+Run the following command:
+
+`wget https://raw.githubusercontent.com/acuparse/installer/master/install.sh && sudo sh install.sh`
+
+You will be prompted through the install for passwords and such.  As long as there are no errors, after the install completes you will need to open a browser to point to your Pi's address (example: http://192.168.1.70).  Then follow the prompts to complete the setup of your Acuparse environment.
