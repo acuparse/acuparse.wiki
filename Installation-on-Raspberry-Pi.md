@@ -23,7 +23,9 @@ NOTE: RPi3 kits can be purchased from sites such as Amazon that include the Pi, 
 
 * [Raspberry Pi 3 Kit](http://a.co/hE9ceb2) - Includes Pi, Power Supply, and Case
 * [32 GB MicroSD with SD adapter](http://a.co/aHlZaCZ)
-* [USB Ethernet Adapter](http://a.co/41NxQsi) - This is optional if you want a wired connection to your router instead of WiFi
+* [USB Ehternet Adapter](http://a.co/7SyO97Z) - This is optional if you want a wired connection to your router instead of WiFi 
+
+If you decide to use a Pi Zero W instead of a Pi 3 (not recommended as noted above), then you will have to have a [MicroUSB Ethernet Adapter](http://a.co/41NxQsi) like this to connect your SmartHub / Access as described in this project.
 
 ### Hardware set up description
 
