@@ -17,6 +17,8 @@ The two current versions of Raspberry Pi that are available are the Raspberry Pi
 * MicroSD to SD card adapter
 * USB Ethernet adapter (optional if you want a wired connection to your router instead of WiFi)
 
+> **Note:** MicroSD cards are not created equal. Choose a fast performing card to use with Acuparse. It does a large amount of reading and writing! See [microSD Card Benchmarks](http://www.pidramble.com/wiki/benchmarks/microsd-cards) for assistance selecting the right MicroSD card.
+
 In addition to the above parts, you will need an Acurite SmartHub or Acurite Access, and a computer with a SD card reader (either built in or a USB adapter. This is for the initial set up of the MicroSD card).
 
 NOTE: RPi3 kits can be purchased from sites such as Amazon that include the Pi, power supply, case, and even MicroSD card.  Here are some example Amazon links for the items above:
