@@ -43,9 +43,11 @@ Follow this guide for setting up your MicroSD card: [Install Raspbian Stretch Li
 
 Now we need to do some setup of the networking on the Pi. In a terminal window connected to your Pi, do the following command:
 
-`sudo apt-get update && sudo apt-get -y install dnsmasq`
+`sudo apt-get update && sudo apt-get -y install dnsmasq iptables-persistent`
 
-If you are going to use a wired connection for your LAN, make sure the ethernet adapter is connected at this time.
+A couple of screens will come up during the iptables-persistent part of the install.  Choose "No" (use the tab key to select the NO option) on each of these and hit enter to confirm.
+
+At this point, make sure your SmartHub / Access is powered on and connected to your Pi via a network cable to the built in ethernet port. Also, if you are going to use a wired connection for your LAN, make sure the ethernet adapter is connected to your Pi and a network cable is connected and attached to your local network.
 
 Now, we need to determine the network adapter names. Run the following command on your Pi:
 
@@ -98,25 +100,17 @@ At the bottom of the hosts file add the line for whichever Acurite device you ar
 
 NOTE that the IP needs to match what you set for the Pi IP address in the dhcpcd.conf file previously.
 
-The final file to edit is:
+Now run the following commands (if you are using a wired connection for your LAN, change wlan0 to eth1 in the 4th and 6th command:
 
-`sudo nano /etc/network/interfaces`
+`sudo iptables -F`  
+`sudo iptables -X`  
+`sudo iptables -t nat -F`  
+`sudo iptables -A FORWARD -o wlan0 -i eth0 -s 192.168.0.0/24 -m conntrack --ctstate NEW -j ACCEPT`  
+`sudo iptables -A FORWARD -m conntrack --ctstate ESTABLISHED,RELATED -j ACCEPT`  
+`sudo iptables -t nat -A POSTROUTING -o wlan0 -j MASQUERADE`  
+`sudo netfilter-persistent save` 
 
-Go to the bottom of the file and add these lines:
-
-`## remove rules and chains first`  
-  `up /sbin/iptables -F`  
-  `up /sbin/iptables -X`  
-  `up /sbin/iptables -t nat -F`  
-
-  `## mask eth0, activate port forwarding and nat`  
-  `up /sbin/iptables -A FORWARD -o wlan0 -i eth0 -s 192.168.0.0/24 -m conntrack --ctstate NEW -j ACCEPT`  
-  `up /sbin/iptables -A FORWARD -m conntrack --ctstate ESTABLISHED,RELATED -j ACCEPT`  
-  `up /sbin/iptables -t nat -A POSTROUTING -o wlan0 -j MASQUERADE`  
-
-Once again, if you are using wired network, replace the wlan0 with eth1 in the first FORWARD line and in the last line (POSTROUTING). Ctrl-X to save and exit the editor.
-
-At this point the editing is all complete.  To make sure there are no issues, do the following commands:
+At this point the editing and network configuration is all complete.  To make sure there are no issues, do the following commands:
 
 `sudo systemctl restart networking.service`  
 `sudo systemctl restart dnsmasq`  
@@ -131,7 +125,7 @@ Wait a minute or two for the Pi to reboot.  Now when you ssh to it, you will be 
 
 Run the following commands:
 
-`cd ~`
+`cd ~`  
 `wget https://raw.githubusercontent.com/acuparse/installer/master/install.sh`  
 `sudo sh install.sh`  
 
