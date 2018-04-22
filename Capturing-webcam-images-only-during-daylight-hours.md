@@ -1,5 +1,3 @@
-# Capturing webcam images only during daylight hours
-
 By default, webcam images are captured 24 hours a day via a simple cron job. For my webcam, I don't have night vision enabled, so I wanted to get rid of most of the night time captures, and instead start capturing sometime before morning twilight and then stop capturing sometime after evening twilight. This will decrease the number of images for each day by removing the mostly black night time captures, and make the daily animation more interesting by removing most of the night images.
 
 To do this, we first need to determine sunrise and sunset.  This is very simple to do by using weather.com data and parsing it out. Once we determine the sunrise and sunset, we can then set an amount of time before sunrise and after sunset to start and stop capturing images.  I have my camera cronjob set to run every 10 minutes for captures and for my location (Colorado USA), I've found 60 minutes before sunrise and 60 minutes after sunset provides 2 to 4 night captures before twilight starts/ends. You can then adjust this for what works better for your location.
