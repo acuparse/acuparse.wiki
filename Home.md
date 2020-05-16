@@ -1,8 +1,4 @@
-# [Acuparse](http://www.acuparse.com)
-
-## AcuRite®‎ Access/smartHUB and IP Camera Data Processing, Display, and Upload.
-
-### Welcome to the Acuparse Wiki!
+## Welcome to the Acuparse Wiki!
 
 **The documents contained in this wiki are contributed by users from the Acuparse community.**
 
