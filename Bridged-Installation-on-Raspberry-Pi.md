@@ -1,4 +1,6 @@
-# Installation of Acuparse on Raspberry Pi
+# Installation of Acuparse on Raspberry Pi with Bridged Networking
+
+This is a community provided guide designed to help you with installing Acuparse on a Raspberry Pi when using an Access or SmartHUB directly connected to the Pi. **If you are not connecting your Access or SmartHUB directly**, use the Raspbian [Light](https://downloads.raspberrypi.org/raspbian_lite_latest) image for your install. Then follow the [Installation Guide](https://docs.acuparse.com/INSTALL).
 
 ## What is a Raspberry Pi
 
